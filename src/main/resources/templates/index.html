@@ -1,0 +1,18 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head><title>Shop</title></head>
+<body>
+<h1>Products</h1>
+<div th:each="p : ${products}">
+    <h3 th:text="${p.name}">Name</h3>
+    <p th:text="${p.description}">Desc</p>
+    <p th:text="'$' + ${p.price}">Price</p>
+    <form th:action="@{/cart/add}" method="post">
+        <input type="hidden" name="productId" th:value="${p.id}"/>
+        <input type="number" name="quantity" value="1" min="1"/>
+        <button type="submit">Add to Cart</button>
+    </form>
+</div>
+<a href="/cart">View Cart</a>
+</body>
+</html>

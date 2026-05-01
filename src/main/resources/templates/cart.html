@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head><title>Cart</title></head>
+<body>
+<h1>Shopping Cart</h1>
+<div th:if="${#lists.isEmpty(cart)}">
+    <p>Your cart is empty.</p>
+</div>
+<div th:unless="${#lists.isEmpty(cart)}">
+    <table border="1">
+        <tr><th>Product</th><th>Price</th><th>Qty</th><th></th></tr>
+        <tr th:each="item, stat : ${cart}">
+            <td th:text="${item.productName}">Name</td>
+            <td th:text="${item.price}">Price</td>
+            <td th:text="${item.quantity}">Qty</td>
+            <td>
+                <form th:action="@{/cart/remove}" method="post">
+                    <input type="hidden" name="index" th:value="${stat.index}"/>
+                    <button type="submit">Remove</button>
+                </form>
+            </td>
+        </tr>
+    </table>
+    <p><strong>Total: $<span th:text="${total}">0</span></strong></p>
+    <a href="/checkout">Checkout</a>
+</div>
+<a href="/">Continue Shopping</a>
+</body>
+</html>

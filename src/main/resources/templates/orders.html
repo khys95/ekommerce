@@ -1,0 +1,17 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head><title>Orders</title></head>
+<body>
+<h1>Orders</h1>
+<div th:each="o : ${orders}">
+    <h3 th:text="'Order #' + ${o.id}">Order #1</h3>
+    <p th:text="${o.customerName} + ' - ' + ${o.email}">Customer</p>
+    <p th:text="'Total: $' + ${o.total}">Total</p>
+    <p th:text="'Date: ' + ${o.createdAt}">Date</p>
+    <ul>
+        <li th:each="i : ${o.items}" th:text="${i.productName} + ' x' + ${i.quantity} + ' @ $' + ${i.price}">Item</li>
+    </ul>
+</div>
+<a href="/">Back to Shop</a>
+</body>
+</html>
